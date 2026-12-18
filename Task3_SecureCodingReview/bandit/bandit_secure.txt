@@ -1,0 +1,63 @@
+Run started:2026-12-14 16:38:44.107762+00:00
+
+Test results:
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: ./demo/secure_app.py:20:0
+19	import sqlite3
+20	import subprocess
+21	from pathlib import Path
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: ./demo/secure_app.py:136:13
+135	        raise ValueError("invalid host: %r" % host)
+136	    result = subprocess.run(
+137	        ["ping", "-c", "1", host],
+138	        shell=False,
+139	        capture_output=True,
+140	        timeout=5,
+141	        check=False,
+142	    )
+143	    return result.returncode
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: ./demo/secure_app.py:138:13
+137	        ["ping", "-c", "1", host],
+138	        shell=False,
+139	        capture_output=True,
+140	        timeout=5,
+141	        check=False,
+142	    )
+143	    return result.returncode
+144	
+145	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 148
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 3
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 3
+Files skipped (0):
