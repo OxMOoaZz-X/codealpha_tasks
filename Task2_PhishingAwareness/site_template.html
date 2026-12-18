@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing Awareness Training - CodeAlpha Task 2</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #30363d; --text: #e6edf3;
+    --muted: #8b949e; --accent: #58a6ff; --bad: #f85149; --good: #3fb950;
+    --warn: #d29922;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 56px 20px 32px; text-align: center; border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0 0 8px; font-size: 2.2rem; }
+  header p { margin: 0 auto; max-width: 640px; color: var(--muted); }
+  nav { position: sticky; top: 0; background: rgba(13,17,23,.95); border-bottom: 1px solid var(--line);
+        display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; padding: 8px; z-index: 5; }
+  nav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: .9rem; }
+  nav a:hover { color: var(--text); background: var(--panel); }
+  main { max-width: 860px; margin: 0 auto; padding: 0 20px 80px; }
+  section { padding: 48px 0 8px; scroll-margin-top: 56px; }
+  h2 { font-size: 1.5rem; margin: 0 0 16px; }
+  h2 .n { color: var(--accent); margin-right: 8px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 12px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .grid .card { margin: 0; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .muted { color: var(--muted); }
+  .tag { display: inline-block; font-size: .75rem; padding: 2px 8px; border-radius: 99px;
+         border: 1px solid var(--line); color: var(--muted); margin-right: 6px; }
+  code { background: #1f2630; padding: 1px 6px; border-radius: 4px; font-size: .9em; }
+  /* anatomy */
+  .mail { background: #fff; color: #1f2328; border-radius: 8px; padding: 16px 18px; font-size: .95rem; }
+  .mail .hdr { border-bottom: 1px solid #d0d7de; padding-bottom: 8px; margin-bottom: 10px; }
+  .flag { background: #ffebe9; border-bottom: 2px solid var(--bad); cursor: pointer; padding: 0 2px; }
+  .flag.on { background: #ffd8d3; }
+  #flag-note { min-height: 48px; }
+  /* cases */
+  .case .src { font-size: .85rem; }
+  .case .src a { color: var(--accent); }
+  /* quiz */
+  .quiz-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .progress div { height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+  .btns { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  button { font: inherit; border: 1px solid var(--line); background: #21262d; color: var(--text);
+           padding: 10px 18px; border-radius: 8px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.legit { border-color: var(--good); }
+  button.phish { border-color: var(--bad); }
+  button:disabled { opacity: .5; cursor: default; }
+  .verdict { margin-top: 14px; border-left: 4px solid var(--line); padding: 4px 14px; }
+  .verdict.right { border-color: var(--good); }
+  .verdict.wrong { border-color: var(--bad); }
+  .verdict ul { margin: 6px 0; padding-left: 20px; }
+  .linkrow { font-family: ui-monospace, Consolas, monospace; font-size: .82rem; color: #57606a; margin-top: 8px; }
+  .attach { margin-top: 8px; font-size: .85rem; color: #57606a; }
+  .score { font-size: 2.4rem; font-weight: 700; }
+  ol.steps li { margin: 6px 0; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 24px; border-top: 1px solid var(--line); }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Phishing Awareness Training</h1>
+  <p>Fifteen minutes. Learn how phishing works, see three real attacks that fooled
+     big companies, then practise on ten sample emails and get every answer explained.</p>
+</header>
+
+<nav>
+  <a href="#what">1. What it is</a><a href="#types">2. Types</a><a href="#anatomy">3. Red flags</a>
+  <a href="#tricks">4. Tricks</a><a href="#cases">5. Real cases</a><a href="#quiz">6. Quiz</a>
+  <a href="#clicked">7. If you clicked</a>
+</nav>
+
+<main>
+
+<section id="what">
+  <h2><span class="n">1</span>What phishing is</h2>
+  <p>Phishing is a message that pretends to come from someone you trust so that you
+     do one thing: <b>give a password or code</b>, <b>send money</b>, or <b>open something
+     that runs code</b>. It targets people instead of software, which is why it is
+     still the most common way attackers get in.</p>
+  <div class="card">An email is a claim, not an instruction. Nothing in it should change what
+     you would do if you had opened the service yourself.</div>
+</section>
+
+<section id="types">
+  <h2><span class="n">2</span>The main types</h2>
+  <div class="grid">
+    <div class="card"><h3>Email phishing</h3><span class="muted">Mass emails copying a bank, a delivery company or a login page.</span></div>
+    <div class="card"><h3>Spear phishing</h3><span class="muted">Written for one person or team, using names and details from their real work.</span></div>
+    <div class="card"><h3>Whaling / BEC</h3><span class="muted">Targets executives or finance staff to approve payments or change bank details.</span></div>
+    <div class="card"><h3>Smishing</h3><span class="muted">The same trick over SMS or WhatsApp, often a fake delivery or prize.</span></div>
+    <div class="card"><h3>Vishing</h3><span class="muted">A phone call from fake "IT support" or a fake bank.</span></div>
+    <div class="card"><h3>Clone phishing</h3><span class="muted">A copy of a real email you received, with the link or attachment swapped.</span></div>
+  </div>
+</section>
+
+<section id="anatomy">
+  <h2><span class="n">3</span>Anatomy of a phishing email</h2>
+  <p class="muted">Click each highlighted part to see why it is a red flag.</p>
+  <div class="mail">
+    <div class="hdr">
+      <div><b>From:</b> <span class="flag" data-note="Lookalike domain: the digit 1 replaces the letter l in 'example'. Always read the address, not the display name.">Secure Bank &lt;support@examp1e-bank.com&gt;</span></div>
+      <div><b>Subject:</b> <span class="flag" data-note="Manufactured urgency. Real services rarely give you hours before something terrible happens.">URGENT: Your account will be suspended in 24 hours</span></div>
+    </div>
+    <p><span class="flag" data-note="Generic greeting. Your bank knows your name.">Dear Customer,</span></p>
+    <p>We detected unusual activity on your account. To avoid permanent suspension you must
+       <span class="flag" data-note="It asks you to log in through an email link. Open the bank's app or type its address yourself instead.">confirm your identity</span> within 24 hours.</p>
+    <p><span class="flag" data-note="Hover before you click: the real target is examp1e-bank-verify.example, a different domain, over plain http.">Confirm now</span></p>
+  </div>
+  <div class="card" id="flag-note"><span class="muted">Pick a highlighted part above.</span></div>
+  <div class="grid">
+    <div class="card"><h3>Read the domain from the right</h3><span class="muted">In <code>bank.com.verify-login.example</code> the owner is <code>verify-login.example</code>. Everything left of it is decoration.</span></div>
+    <div class="card"><h3>The padlock is not proof</h3><span class="muted">HTTPS only means the connection is encrypted. Attackers get certificates too.</span></div>
+    <div class="card"><h3>Attachments that run</h3><span class="muted">ZIP, ISO, HTML, or Office files that ask you to "enable content".</span></div>
+  </div>
+</section>
+
+<section id="tricks">
+  <h2><span class="n">4</span>Social engineering tricks</h2>
+  <div class="grid">
+    <div class="card"><h3>Urgency</h3><span class="muted">"Within 24 hours" stops you from checking.</span></div>
+    <div class="card"><h3>Authority</h3><span class="muted">The CEO, IT, the bank, the government.</span></div>
+    <div class="card"><h3>Fear</h3><span class="muted">Suspension, a fine, a failed payment.</span></div>
+    <div class="card"><h3>Greed or curiosity</h3><span class="muted">A prize, a refund, "see who viewed your profile".</span></div>
+    <div class="card"><h3>Secrecy</h3><span class="muted">"Keep this between us" cuts out the people who would stop it.</span></div>
+  </div>
+</section>
+
+<section id="cases">
+  <h2><span class="n">5</span>Real attacks</h2>
+
+  <div class="card case">
+    <h3>Twitter, July 2020: a phone call</h3>
+    <span class="tag">Vishing</span><span class="tag">Credential theft</span>
+    <p>Attackers phoned Twitter employees pretending to be the internal IT help desk and
+       directed them to a fake VPN login page. With the stolen credentials they reached
+       internal tools, took over dozens of high-profile accounts and posted a bitcoin scam
+       that collected over $118,000. No malware was involved.</p>
+    <p><b>Lesson:</b> "IT support" calling you is a claim to verify, not an instruction.</p>
+    <div class="src muted">Source: <a href="https://www.dfs.ny.gov/Twitter_Report" target="_blank" rel="noopener">New York DFS, Twitter Investigation Report (Oct 2020)</a></div>
+  </div>
+
+  <div class="card case">
+    <h3>Google and Facebook, 2013-2015: fake invoices</h3>
+    <span class="tag">BEC</span><span class="tag">Payment fraud</span>
+    <p>A Lithuanian man registered a company with the same name as Quanta Computer, a real
+       hardware supplier to both firms, and emailed fake invoices to their finance staff.
+       They paid about $23 million (Google) and $99 million (Facebook) before it was caught.
+       He was sentenced to five years in prison in 2019.</p>
+    <p><b>Lesson:</b> a familiar supplier name is not proof. Confirm payment changes on a known phone number.</p>
+    <div class="src muted">Source: <a href="https://cyberscoop.com/facebook-google-scam-man-sentenced/" target="_blank" rel="noopener">CyberScoop, Dec 2019</a></div>
+  </div>
+
+  <div class="card case">
+    <h3>RSA Security, 2011: "2011 Recruitment plan.xls"</h3>
+    <span class="tag">Spear phishing</span><span class="tag">Malicious attachment</span>
+    <p>Small groups of RSA employees received an email with one line asking them to review
+       an attached spreadsheet. It landed in junk, but one employee pulled it out and opened
+       it. A hidden Flash exploit installed a backdoor, and the attackers went on to steal
+       data about RSA's SecurID two-factor tokens.</p>
+    <p><b>Lesson:</b> the spam filter was right. An unexpected attachment from outside is the red flag.</p>
+    <div class="src muted">Source: <a href="https://www.darkreading.com/cyberattacks-data-breaches/rsa-secureid-attack-began-with-excel-file-rigged-with-flash-zero-day" target="_blank" rel="noopener">Dark Reading, Apr 2011</a></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2><span class="n">6</span>Practice: legitimate or phishing?</h2>
+  <p class="muted">Ten invented emails. Some are real-looking and safe on purpose, because
+     reporting everything is not the skill. Every address and link is fictional.</p>
+  <div class="card" id="quiz-box"></div>
+</section>
+
+<section id="clicked">
+  <h2><span class="n">7</span>If you already clicked</h2>
+  <ol class="steps">
+    <li><b>Stop.</b> Do not enter anything else on that page and close it.</li>
+    <li><b>Change the password</b> from the real site or app, and anywhere you reused it.</li>
+    <li><b>Turn on MFA</b> if it was off, and sign out of other sessions.</li>
+    <li><b>If you opened a file,</b> disconnect from the network and tell IT before doing anything else.</li>
+    <li><b>Report it</b> to IT or security, even if you are embarrassed. Speed matters more than blame.</li>
+  </ol>
+  <div class="grid">
+    <div class="card"><h3>Report in Gmail</h3><span class="muted">Open the email, the three-dot menu, then "Report phishing".</span></div>
+    <div class="card"><h3>Report in Outlook</h3><span class="muted">Select the email, then "Report", then "Report phishing".</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Built by Moaz Alaa for the CodeAlpha Cyber Security internship (Task 2).<br>
+  All sample emails are synthetic. Further reading:
+  <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener">CISA: Recognize and report phishing</a>
+</footer>
+
+<script>
+const EMAILS = __EMAILS_JSON__;
+
+// anatomy
+document.querySelectorAll(".flag").forEach(el => el.addEventListener("click", () => {
+  document.querySelectorAll(".flag").forEach(f => f.classList.remove("on"));
+  el.classList.add("on");
+  document.getElementById("flag-note").textContent = el.dataset.note;
+}));
+
+// quiz
+const box = document.getElementById("quiz-box");
+let idx = 0, score = 0, missed = [];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render() {
+  if (idx >= EMAILS.length) return finish();
+  const e = EMAILS[idx];
+  const links = e.links.map(([shown, target]) =>
+    `<div class="linkrow">link: ${esc(shown)} &rarr; goes to <b>${esc(target)}</b></div>`).join("");
+  box.innerHTML = `
+    <div class="quiz-head"><b>Email ${idx + 1} of ${EMAILS.length}</b><span class="muted">Score: ${score}</span></div>
+    <div class="progress"><div style="width:${idx / EMAILS.length * 100}%"></div></div><br>
+    <div class="mail">
+      <div class="hdr">
+        <div><b>From:</b> ${esc(e.from_name)} &lt;${esc(e.from_addr)}&gt;</div>
+        ${e.reply_to ? `<div><b>Reply-To:</b> ${esc(e.reply_to)}</div>` : ""}
+        <div><b>Subject:</b> ${esc(e.subject)}</div>
+      </div>
+      <div>${e.body.map(l => esc(l) || "&nbsp;").join("<br>")}</div>
+      ${e.attachment ? `<div class="attach">Attachment: ${esc(e.attachment)}</div>` : ""}
+      ${links}
+    </div>
+    <div class="btns">
+      <button class="legit" onclick="answer('legitimate')">Legitimate</button>
+      <button class="phish" onclick="answer('phishing')">Phishing</button>
+    </div>
+    <div id="result"></div>`;
+}
+
+function answer(choice) {
+  const e = EMAILS[idx];
+  const right = choice === e.verdict;
+  if (right) score++; else missed.push(e);
+  box.querySelectorAll(".btns button").forEach(b => b.disabled = true);
+  const flags = e.flags.length
+    ? `<b>Red flags:</b><ul>${e.flags.map(f => `<li>${esc(f)}</li>`).join("")}</ul>`
+    : `<b>Why it is safe:</b>`;
+  document.getElementById("result").innerHTML = `
+    <div class="verdict ${right ? "right" : "wrong"}">
+      <p><b>${right ? "Correct" : "Not quite"}.</b> This one is <b>${e.verdict.toUpperCase()}</b>.</p>
+      ${flags}<p>${esc(e.explanation)}</p>
+    </div>
+    <div class="btns"><button onclick="next()">${idx + 1 < EMAILS.length ? "Next email" : "See my score"}</button></div>`;
+}
+
+function next() { idx++; render(); }
+
+function finish() {
+  const pct = Math.round(score / EMAILS.length * 100);
+  const review = missed.length
+    ? `<p><b>Worth reading again:</b></p><ul>${missed.map(e => `<li>Email ${EMAILS.indexOf(e) + 1}: ${esc(e.subject)} (${e.verdict})</li>`).join("")}</ul>`
+    : "<p>Perfect run. You read the domains, not the display names.</p>";
+  box.innerHTML = `<div class="score">${score} / ${EMAILS.length}</div>
+    <p class="muted">${pct}% correct</p>${review}
+    <div class="btns"><button onclick="idx=0;score=0;missed=[];render()">Try again</button></div>`;
+}
+
+render();
+</script>
+</body>
+</html>
